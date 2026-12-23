@@ -1,0 +1,77 @@
+table,quantity,mean,ci95_half,n_runs,unit
+absence,paired_difference_first_away,0.019053048245614032,nan,1,normalised storage level
+absence,interval_of_difference_excludes_zero_first_away,0.0,,1,0/1
+absence,uncovered_vehicles_of_returning_group_first_away,0.0,nan,1,vehicles per hour
+absence,uncovered_other_vehicles_first_away,0.0,nan,1,vehicles per hour
+absence,relative_difference_first_away,17.520044363783004,nan,1,ratio
+absence,paired_difference_last_away,0.032951271929824555,nan,1,normalised storage level
+absence,interval_of_difference_excludes_zero_last_away,0.0,,1,0/1
+absence,uncovered_vehicles_of_returning_group_last_away,0.0,nan,1,vehicles per hour
+absence,uncovered_other_vehicles_last_away,0.0,nan,1,vehicles per hour
+absence,relative_difference_last_away,30.74768764835878,nan,1,ratio
+absence,paired_difference_return,0.03402,nan,1,normalised storage level
+absence,interval_of_difference_excludes_zero_return,0.0,,1,0/1
+absence,uncovered_vehicles_of_returning_group_return,500.0,nan,1,vehicles per hour
+absence,uncovered_other_vehicles_return,0.0,nan,1,vehicles per hour
+absence,relative_difference_return,31.89374999999993,nan,1,ratio
+absence,paired_difference_after_return,0.011437499999999996,nan,1,normalised storage level
+absence,interval_of_difference_excludes_zero_after_return,0.0,,1,0/1
+absence,uncovered_vehicles_of_returning_group_after_return,124.625,nan,1,vehicles per hour
+absence,uncovered_other_vehicles_after_return,0.0,nan,1,vehicles per hour
+absence,relative_difference_after_return,10.242537313432823,nan,1,ratio
+matching,verifiable_noise0.1_corr1_minus_baseline,-10.546054346842539,nan,1,percentage points
+matching,mismatch_noise0.1_corr1_minus_baseline,1.8353886923170393,nan,1,percentage points
+matching,wrong_selection_noise0.1_corr1_minus_baseline,8.348731404719992,nan,1,percentage points
+matching,w_step_noise0.1_corr1_minus_baseline,0.002704919583333333,nan,1,normalised storage level
+matching,bound_noise0.1_corr1_minus_baseline,0.012684238060658132,nan,1,normalised storage level
+matching,w_step_baseline,0.02761209791666667,nan,1,
+matching,bound_baseline,0.06422019409452064,nan,1,
+matching,bound_count_baseline,0.10411477291666667,nan,1,
+matching,bound_energy_baseline,0.06422019409452064,nan,1,
+matching,no_entry_baseline,0.3288208505266375,nan,1,
+matching,multiple_entries_baseline,0.6376422182210314,nan,1,
+matching,records_per_update_baseline,2146.3055,nan,1,
+matching,own_entry_deviation_baseline,0.14138916202395058,nan,1,
+matching,w_step_over_bound_baseline,0.4299597393932912,nan,1,ratio
+matching,w_step_noise0.1_corr1,0.0303170175,nan,1,
+matching,bound_noise0.1_corr1,0.07690443215517877,nan,1,
+matching,bound_count_noise0.1_corr1,0.11917407416666669,nan,1,
+matching,bound_energy_noise0.1_corr1,0.07690443215517877,nan,1,
+matching,no_entry_noise0.1_corr1,4.112586623960279,nan,1,
+matching,multiple_entries_noise0.1_corr1,7.39993079162993,nan,1,
+matching,records_per_update_noise0.1_corr1,2106.320375,nan,1,
+matching,own_entry_deviation_noise0.1_corr1,0.17283944363328826,nan,1,
+matching,w_step_over_bound_noise0.1_corr1,0.39421677854438775,nan,1,ratio
+screening,later_records_discarded,7108124.0,nan,1,
+screening,later_share_of_discarded_percent,99.45692819175544,nan,1,
+screening,entries_filled_in,4.0,nan,1,
+screening,entries_cut,34239.0,nan,1,
+screening,entries_cut_first_records,14390.0,nan,1,
+screening,entries_cut_later_records,19849.0,nan,1,
+screening,windows_with_fill,1.0,nan,1,
+screening,windows_with_cut,998.0,nan,1,
+screening,windows_without_any_change,0.0,nan,1,
+screening,mean_first_records_per_window,10000.0,nan,1,
+screening,mean_retained_per_window,10034.235,nan,1,
+screening,mean_net_change_per_window,34.235,nan,1,
+screening,mean_initial_distance_screen_vs_first,0.00097688623933949,nan,1,
+screening,mean_initial_distance_bound,0.0070367438338877625,nan,1,
+screening,later_share_of_discarded_percent_from_mean_counts,99.45692819175544,,1,percent
+final_bias,bin_of_largest_abs_change,1.0,,1,bin number
+final_bias,change_at_bin_of_largest_abs_change,0.001369999999999999,nan,1,percentage points
+final_bias,bias_screening_at_bin_of_largest_abs_change,0.20999999999999983,nan,1,percentage points
+final_bias,bias_first_record_at_bin_of_largest_abs_change,0.2086299999999998,nan,1,percentage points
+final_bias,bin_of_largest_abs_bias,1.0,,1,bin number
+final_bias,change_at_bin_of_largest_abs_bias,0.001369999999999999,nan,1,percentage points
+final_bias,bias_screening_at_bin_of_largest_abs_bias,0.20999999999999983,nan,1,percentage points
+final_bias,bias_first_record_at_bin_of_largest_abs_bias,0.2086299999999998,nan,1,percentage points
+final_bias,distance_between_the_two_estimates,2.263333333333342e-06,nan,1,normalised storage level
+final_bias,relative_paired_difference,0.002044823494690687,nan,1,ratio
+final_bias,sum_abs_bias_screening,0.5032399999999998,nan,1,percentage points
+final_bias,sum_abs_bias_first_record,0.5015599999999999,nan,1,percentage points
+runs,average_profit_away500,28397.71537706265,nan,1,
+runs,out_of_limit_frequency_away500,0.11766666666666667,nan,1,
+runs,average_profit_base,29530.392012987686,596.9773170343697,4,
+runs,out_of_limit_frequency_base,0.10108333333333333,0.005735193128162343,4,
+runs,average_profit_noise0.1_corr1,24993.463640162066,nan,1,
+runs,out_of_limit_frequency_noise0.1_corr1,0.27266666666666667,nan,1,

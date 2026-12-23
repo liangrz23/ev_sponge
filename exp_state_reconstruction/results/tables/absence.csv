@@ -1,0 +1,5 @@
+period,q_mean,q_ci95_half,a_off_mean,a_off_ci95_half,w_away_mean,w_away_ci95_half,w_base_mean,w_base_ci95_half,diff_mean,diff_ci95_half,n_runs
+First h slots away,0.0,nan,3.8929797657635032,nan,0.020140548245614034,nan,0.0010875000000000008,nan,0.019053048245614032,nan,1
+Last h slots away,0.0,nan,0.0,nan,0.03402293859649122,nan,0.0010716666666666687,nan,0.032951271929824555,nan,1
+Return at t0,5.0,nan,0.0,nan,0.03508666666666667,nan,0.001066666666666669,nan,0.03402,nan,1
+Next h slots,1.24625,nan,0.0,nan,0.012554166666666665,nan,0.0011166666666666677,nan,0.011437499999999996,nan,1

@@ -1,0 +1,39 @@
+Reconstruction around an interruption of 2h hours (group leaves, then returns at t0)
+Period                             q_t (%)         a_t^off (%)          Interruption               Control            Difference
+First h slots away                   0.000               3.893               0.02014               0.00109               0.01905
+Last h slots away                    0.000               0.000               0.03402               0.00107               0.03295
+Return at t0                         5.000               0.000               0.03509               0.00107               0.03402
+Next h slots                         1.246               0.000               0.01255               0.00112               0.01144
+  runs: 1
+
+Matching errors (left: exact records, right: noisy records)
+Metric                                                              baseline          noise0.1_corr1
+Verifiable records (%)                                                99.034                  88.487
+Identity mismatches among verifiable records (%)                      87.536                  89.371
+Incorrect selections (%)                                              50.182                  58.530
+Mean Wasserstein distance after one update                          0.027612                0.030317
+Mean upper bound                                                    0.064220                0.076904
+  runs: baseline=1, noise0.1_corr1=1
+
+Backward screening with exact records (counts are sums over all windows of a run)
+Record category                                              Count per run             Share (%)  of
+All records tested                                              17181172.0                   100  N_total
+First records tested                                            10000000.0                58.203  N_total
+Later records tested                                             7181172.0                41.797  N_total
+All records discarded                                            7146937.0                41.597  N_total
+First records discarded                                            38813.0                 0.388  F
+Later records retained                                             73048.0                 1.017  R
+All records retained                                            10034235.0                58.403  N_total
+Later records as a share of retained entries                             -                 0.728  n
+  runs: 1
+
+Effect of the capacity screening on the final distribution (exact records)
+Quantity                                                    Mean ± 95% CI half-width   Bin
+Wasserstein error with capacity screening                                   0.001109     -
+Wasserstein error with first-record initialisation                          0.001107     -
+Paired difference, screening minus first-record                            0.0000023     -
+Signed error at the largest absolute mean bias (pp)                           0.2100     1
+Most negative change (pp)                                                   -0.00037     8
+Most positive change (pp)                                                    0.00137     1
+  runs: 1; bins are numbered 1..30 from the lowest storage level
+

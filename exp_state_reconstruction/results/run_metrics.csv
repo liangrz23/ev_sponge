@@ -1,0 +1,64 @@
+table,row_key,column_key,value,unit,numerator,denominator
+absence,first_away,q,0.0,percent,,
+absence,first_away,a_off,3.8929797657635032,percent,,
+absence,first_away,w_away,0.020140548245614034,normalised storage level,,
+absence,first_away,w_base,0.0010875000000000008,normalised storage level,,
+absence,first_away,diff,0.019053048245614032,normalised storage level,,
+absence,last_away,q,0.0,percent,,
+absence,last_away,a_off,0.0,percent,,
+absence,last_away,w_away,0.03402293859649122,normalised storage level,,
+absence,last_away,w_base,0.0010716666666666687,normalised storage level,,
+absence,last_away,diff,0.032951271929824555,normalised storage level,,
+absence,return,q,5.0,percent,,
+absence,return,a_off,0.0,percent,,
+absence,return,w_away,0.03508666666666667,normalised storage level,,
+absence,return,w_base,0.001066666666666669,normalised storage level,,
+absence,return,diff,0.03402,normalised storage level,,
+absence,after_return,q,1.24625,percent,,
+absence,after_return,a_off,0.0,percent,,
+absence,after_return,w_away,0.012554166666666665,normalised storage level,,
+absence,after_return,w_base,0.0011166666666666677,normalised storage level,,
+absence,after_return,diff,0.011437499999999996,normalised storage level,,
+matching,verifiable,baseline,99.03353693125233,percent,17004498,17170444
+matching,mismatch,baseline,87.53579788124296,percent,14885023,17004498
+matching,wrong_selection,baseline,50.181550343136145,percent,8616395,17170444
+matching,w_step,baseline,0.02761209791666667,normalised storage level,,8000
+matching,bound,baseline,0.06422019409452064,normalised storage level,,8000
+matching,bound_count,baseline,0.10411477291666667,,,8000
+matching,bound_energy,baseline,0.06422019409452064,,,8000
+matching,no_entry,baseline,0.3288208505266375,,56460,17170444
+matching,multiple_entries,baseline,0.6376422182210314,,109486,17170444
+matching,records_per_update,baseline,2146.3055,,,8000
+matching,own_entry_deviation,baseline,0.14138916202395058,,,8000
+matching,verifiable,noise0.1_corr1,88.48748258440979,percent,14910639,16850563
+matching,mismatch,noise0.1_corr1,89.37118657356,percent,13325815,14910639
+matching,wrong_selection,noise0.1_corr1,58.53028174785614,percent,9862682,16850563
+matching,w_step,noise0.1_corr1,0.0303170175,normalised storage level,,8000
+matching,bound,noise0.1_corr1,0.07690443215517877,normalised storage level,,8000
+matching,bound_count,noise0.1_corr1,0.11917407416666669,,,8000
+matching,bound_energy,noise0.1_corr1,0.07690443215517877,,,8000
+matching,no_entry,noise0.1_corr1,4.112586623960279,,692994,16850563
+matching,multiple_entries,noise0.1_corr1,7.39993079162993,,1246930,16850563
+matching,records_per_update,noise0.1_corr1,2106.320375,,,8000
+matching,own_entry_deviation,noise0.1_corr1,0.17283944363328826,,,8000
+screening,N_total,share,100.0,percent,17181172,17181172
+screening,N_total,count,17181172.0,records,,
+screening,F,share,58.20324713587641,percent,10000000,17181172
+screening,F,count,10000000.0,records,,
+screening,R,share,41.79675286412359,percent,7181172,17181172
+screening,R,count,7181172.0,records,,
+screening,N_discard,share,41.597494047553916,percent,7146937,17181172
+screening,N_discard,count,7146937.0,records,,
+screening,f,share,0.38813,percent,38813,10000000
+screening,f,count,38813.0,records,,
+screening,u,share,1.0172155742823037,percent,73048,7181172
+screening,u,count,73048.0,records,,
+screening,n,share,58.402505952446084,percent,10034235,17181172
+screening,n,count,10034235.0,records,,
+screening,u_in_n,share,0.727987733992676,percent,73048,10034235
+final_bias,w_screening,,0.0011091233333333343,normalised storage level,,1000
+final_bias,w_first_record,,0.001106860000000001,normalised storage level,,1000
+final_bias,paired_difference,,2.263333333333336e-06,normalised storage level,,
+final_bias,signed_error_at_largest_bias,bin1,0.20999999999999983,percentage points,,
+final_bias,most_negative_change,bin8,-0.00037,percentage points,,
+final_bias,most_positive_change,bin1,0.001369999999999999,percentage points,,

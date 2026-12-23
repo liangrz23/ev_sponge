@@ -1,0 +1,2 @@
+t0,n_paired_hours,identical_before_interruption,max_level_change_while_away,events_of_group_while_away,missing_return_group_at_return,missing_other_at_return,max_coverage_distance_minus_bound,max_abs_gap_truth_vs_snapshot
+503,25,1,0.0,0,500,0,0.0,0.0

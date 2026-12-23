@@ -1,0 +1,9 @@
+category,count_mean,count_ci95_half,share_percent_mean,share_percent_ci95_half,share_denominator,n_runs
+All records tested,17181172.0,nan,100.0,nan,N_total,1
+First records tested,10000000.0,nan,58.20324713587641,nan,N_total,1
+Later records tested,7181172.0,nan,41.79675286412359,nan,N_total,1
+All records discarded,7146937.0,nan,41.597494047553916,nan,N_total,1
+First records discarded,38813.0,nan,0.38813,nan,F,1
+Later records retained,73048.0,nan,1.0172155742823037,nan,R,1
+All records retained,10034235.0,nan,58.402505952446084,nan,N_total,1
+Later records as a share of retained entries,,,0.727987733992676,nan,n,1

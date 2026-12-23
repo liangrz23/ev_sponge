@@ -1,0 +1,7 @@
+quantity,mean,ci95_half,n_runs,bin
+Wasserstein error with capacity screening,0.0011091233333333343,nan,1,
+Wasserstein error with first-record initialisation,0.001106860000000001,nan,1,
+"Paired difference, screening minus first-record",2.263333333333336e-06,nan,1,
+Signed error at the largest absolute mean bias (pp),0.20999999999999983,nan,1,1
+Most negative change (pp),-0.00037,nan,1,8
+Most positive change (pp),0.001369999999999999,nan,1,1

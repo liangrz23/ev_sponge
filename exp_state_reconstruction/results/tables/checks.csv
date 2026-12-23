@@ -1,0 +1,25 @@
+check,scope,value,passed
+paired runs identical before the interruption,absence,1,1
+paired hours per run,absence,25,1
+storage level frozen while away (max change),absence,0.0,1
+charging events of the group while away,absence,0,1
+vehicles of the group without record at return,absence,500,1
+"coverage distance <= D_K max(q, a_off) (max excess)",absence,0.0,1
+true distribution rebuilt from stored levels (max gap),absence,0.0,1
+control error equals the replayed screening error (max gap),absence,0.0,1
+updates with distance above min of the two bounds,matching/baseline,0 of 8000,1
+updates with distance above the count bound,matching/baseline,0 of 8000,1
+updates whose matching cost exceeds the identity cost beyond the tie tolerance,matching/baseline,0 of 8000 (max excess 1.19e-05),1
+non-empty updates without a unique own entry,matching/baseline,0,1
+updates with distance above min of the two bounds,matching/noise0.1_corr1,0 of 8000,1
+updates with distance above the count bound,matching/noise0.1_corr1,0 of 8000,1
+updates whose matching cost exceeds the identity cost beyond the tie tolerance,matching/noise0.1_corr1,0 of 8000 (max excess 1.59e-05),1
+non-empty updates without a unique own entry,matching/noise0.1_corr1,0,1
+records tested = records used by both replays,screening,"17181172,17181172,17181172",1
+"initial distance above D_K max(f/F, u/n)",screening,0 of 1000,1
+windows replayed,final_bias,1000,1
+replayed estimate identical to the controller's,final_bias,1000 of 1000,1
+|difference of errors| <= distance between the two estimates (max excess),final_bias,2.879912020664621e-19,1
+signed bin deviations sum to zero (max abs),final_bias,2.0805246766933752e-18,1
+windows with identical initial entries but different final estimate,final_bias,0 of 0,1
+replayed estimate identical to the controller's,noise0.1_corr1,1000 of 1000,1
