@@ -2,7 +2,7 @@
 
 Experiments of the EV-taxi charging-pricing paper. Run all commands from this directory.
 
-First, download the large `G.npy` files that cannot be uploaded to GitHub directly. The current `g_data.zip` contains only the `exp_main` files. `G.npy` files for the other experiments will be uploaded tomorrow. After cloning, run:
+First, download the large `G.npy` files that cannot be uploaded to GitHub directly. After cloning, run:
 
 ```bash
 python deploy.py

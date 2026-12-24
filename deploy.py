@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CHUNK = 8 * 1024 * 1024
-DEFAULT_ARCHIVE = ROOT / "g_data.zip"
+ARCHIVES = ("g_data1.zip", "g_data2.zip")
 DEFAULT_MANIFEST = ROOT / "g_manifest.txt"
 DEFAULT_URL_FILE = ROOT / "g_data_url.txt"
 
@@ -43,27 +43,30 @@ def load_manifest(path: Path):
     return rows
 
 
-def read_url(cli_url: str | None) -> str:
-    if cli_url:
-        return cli_url.strip()
-    env_url = os.environ.get("G_DATA_URL", "").strip()
-    if env_url:
-        return env_url
-    if DEFAULT_URL_FILE.exists():
-        return DEFAULT_URL_FILE.read_text(encoding="utf-8").strip()
-    return ""
+def read_urls(cli_urls) -> list[str]:
+    if cli_urls:
+        urls = [u.strip() for u in cli_urls]
+    else:
+        env1 = os.environ.get("G_DATA_URL1", "").strip()
+        env2 = os.environ.get("G_DATA_URL2", "").strip()
+        if env1 or env2:
+            urls = [env1, env2]
+        elif DEFAULT_URL_FILE.exists():
+            urls = [line.strip() for line in DEFAULT_URL_FILE.read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.strip().startswith("#")]
+        else:
+            urls = []
+    if len(urls) != 2 or not all(urls):
+        raise SystemExit("set two URLs with --url, G_DATA_URL1/G_DATA_URL2, or g_data_url.txt")
+    return urls
 
 
-def present_rows(rows):
-    ready = []
-    missing = []
+def files_ready(rows) -> bool:
     for digest, rel in rows:
         path = ROOT / rel
-        if path.is_file() and sha256_file(path) == digest:
-            ready.append(rel)
-        else:
-            missing.append(rel)
-    return ready, missing
+        if not path.is_file() or sha256_file(path) != digest:
+            return False
+    return True
 
 
 def download(url: str, dest: Path):
@@ -90,35 +93,30 @@ def download(url: str, dest: Path):
                 out.write(block)
                 done += len(block)
                 if total_size:
-                    print(f"\rdownload {done / 1024 ** 3:.2f}/{total_size / 1024 ** 3:.2f} GB", end="", flush=True)
+                    print(f"\r{dest.name} {done / 1024 ** 3:.2f}/{total_size / 1024 ** 3:.2f} GB", end="", flush=True)
                 else:
-                    print(f"\rdownload {done / 1024 ** 3:.2f} GB", end="", flush=True)
+                    print(f"\r{dest.name} {done / 1024 ** 3:.2f} GB", end="", flush=True)
     print()
     part.replace(dest)
 
 
-def extract_archive(archive: Path, expected: set[str]):
-    extracted = []
+def extract_archive(archive: Path, expected: set[str], seen: set[str]):
     with zipfile.ZipFile(archive) as zf:
         names = [name for name in zf.namelist() if name in expected]
         if not names:
             raise SystemExit(f"{archive.name} has none of the expected G.npy files")
-        for i, rel in enumerate(names, 1):
+        for rel in names:
             target = ROOT / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             with zf.open(rel) as src, target.open("wb") as dst:
                 shutil.copyfileobj(src, dst, CHUNK)
-            extracted.append(rel)
-            print(f"[{i}/{len(names)}] {rel}", flush=True)
-    return extracted
+            seen.add(rel)
+            print(f"[{len(seen)}/{len(expected)}] {rel}", flush=True)
 
 
-def verify(rows, rels):
-    wanted = set(rels)
+def verify(rows):
     bad = []
     for digest, rel in rows:
-        if rel not in wanted:
-            continue
         path = ROOT / rel
         if not path.is_file() or sha256_file(path) != digest:
             bad.append(rel)
@@ -126,44 +124,51 @@ def verify(rows, rels):
         raise SystemExit("checksum mismatch: " + ", ".join(bad))
 
 
-def report(ready, missing):
-    print(f"deployed {len(ready)} G.npy files")
-    if missing:
-        print("not in the current archive:")
-        for rel in missing:
-            print(f"  {rel}")
-        print("G.npy files for the other experiments will be uploaded tomorrow.")
+def resolve_archives(cli_archives) -> list[Path]:
+    if cli_archives:
+        archives = [Path(p) for p in cli_archives]
+        if len(archives) != 2:
+            raise SystemExit("pass two archives: --archive g_data1.zip g_data2.zip")
+        for archive in archives:
+            if not archive.is_file():
+                raise SystemExit(f"archive not found: {archive}")
+        return archives
+    return [ROOT / name for name in ARCHIVES]
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default="")
-    parser.add_argument("--archive", default="")
+    parser.add_argument("--url", nargs=2, default=None)
+    parser.add_argument("--archive", nargs=2, default=None)
     parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
     rows = load_manifest(Path(args.manifest))
-    ready, missing = present_rows(rows)
-    if not args.force and not missing:
+    if not args.force and files_ready(rows):
         print(f"already deployed: {len(rows)} G.npy files")
         return
 
-    archive = Path(args.archive) if args.archive else DEFAULT_ARCHIVE
-    if args.archive:
-        if not archive.is_file():
-            raise SystemExit(f"archive not found: {archive}")
-    elif not archive.is_file():
-        url = read_url(args.url)
-        if not url:
-            raise SystemExit("set --url, G_DATA_URL, or g_data_url.txt, or pass --archive")
-        print(f"downloading {url}")
-        download(url, archive)
+    archives = resolve_archives(args.archive)
+    if not args.archive:
+        missing = [archive for archive in archives if not archive.is_file()]
+        if missing:
+            urls = read_urls(args.url)
+            for archive, url in zip(archives, urls):
+                if archive.is_file():
+                    continue
+                print(f"downloading {archive.name}")
+                download(url, archive)
 
-    extracted = extract_archive(archive, {rel for _, rel in rows})
-    verify(rows, extracted)
-    ready, missing = present_rows(rows)
-    report(ready, missing)
+    expected = {rel for _, rel in rows}
+    seen = set()
+    for archive in archives:
+        extract_archive(archive, expected, seen)
+    missing = sorted(expected - seen)
+    if missing:
+        raise SystemExit("archive missing: " + ", ".join(missing))
+    verify(rows)
+    print(f"deployed {len(rows)} G.npy files")
 
 
 if __name__ == "__main__":
